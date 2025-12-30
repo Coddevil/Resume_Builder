@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="form">
+    <h2>Resume Details</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="dob" placeholder="Date of Birth">
+    <input id="email" placeholder="Email">
+    <input id="mobile" placeholder="Mobile Number">
+    <input id="location" placeholder="Location">
+
+    <label>Profile Photo</label>
+    <input type="file" id="photo" accept="image/*">
+
+    <label>Accent Color</label>
+    <input type="color" id="colorPicker" value="#2563eb">
+
+    <label>Template</label>
+    <select id="template">
+      <option value="classic">Classic</option>
+      <option value="modern">Modern</option>
+    </select>
+
+    <textarea id="summary" placeholder="Professional Summary"></textarea>
+
+    <h3>Skills</h3>
+    <div class="skill-dropdown" id="skillDropdown">
+      <div class="selected-skills" id="selectedSkills">
+        <span class="placeholder">Select skills</span>
+      </div>
+      <div class="skill-options" id="skillOptions"></div>
+    </div>
+
+    <h3>Education</h3>
+    <div id="educationList"></div>
+    <button onclick="addEducation()">+ Add Education</button>
+
+    <h3>Projects</h3>
+    <div id="projectList"></div>
+    <button onclick="addProject()">+ Add Project</button>
+
+    <h3>Achievements</h3>
+    <div id="achievementList"></div>
+    <button onclick="addAchievement()">+ Add Achievement</button>
+
+    <textarea id="activities" placeholder="Extra Curricular Activities"></textarea>
+
+    <input id="github" placeholder="GitHub URL">
+    <input id="portfolio" placeholder="Portfolio URL">
+    <input id="linkedin" placeholder="LinkedIn URL">
+
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+  <div class="preview classic" id="resume">
+    <div class="header">
+      <img id="pPhoto">
+      <h1 id="pName"></h1>
+      <p id="pContact"></p>
+    </div>
+
+    <section>
+      <h3>Professional Summary</h3>
+      <p id="pSummary"></p>
+    </section>
+
+    <section>
+      <h3>Skills</h3>
+      <p id="pSkills"></p>
+    </section>
+
+    <section>
+      <h3>Education</h3>
+      <ul id="pEducation"></ul>
+    </section>
+
+    <section>
+      <h3>Projects</h3>
+      <ul id="pProjects"></ul>
+    </section>
+
+    <section>
+      <h3>Achievements</h3>
+      <ul id="pAchievements"></ul>
+    </section>
+
+    <section>
+      <h3>Extra Curricular Activities</h3>
+      <p id="pActivities"></p>
+    </section>
+
+    <section>
+      <h3>Social Profiles</h3>
+      <p id="pLinks"></p>
+    </section>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+:root {
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.form {
+  width: 40%;
+  padding: 20px;
+  background: #111827;
+  color: white;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.form button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #22c55e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.preview {
+  width: 60%;
+  background: white;
+  padding: 30px;
+}
+
+.header {
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 15px;
+}
+
+.header img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  object-fit: cover;
+}
+
+.preview h3 {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.preview ul {
+  padding-left: 20px;
+}
+
+.skill-dropdown {
+  position: relative;
+  margin-top: 10px;
+}
+
+.selected-skills {
+  min-height: 44px;
+  background: #1f2933;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.placeholder {
+  color: #9ca3af;
+}
+
+.skill-tag {
+  background: var(--accent);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.skill-tag span {
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.skill-options {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  right: 0;
+  background: #111827;
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 6px;
+  display: none;
+  z-index: 10;
+}
+
+.skill-options div {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.skill-options div:hover {
+  background: #1f2933;
+}
+
+.skill-options .active {
+  background: var(--accent);
+}
+
+.modern {
+  font-family: "Segoe UI", sans-serif;
+}
+
+@media(max-width:900px){
+  .container {
+    flex-direction: column;
+  }
+  .form,
+  .preview {
+    width: 100%;
+  }
+}
